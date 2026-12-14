@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIVES ON!</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080b14;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;
+ background:#101629;
+ border-bottom:2px solid #00d9ff;
+}
+header h1{
+ margin:0;
+ color:#00d9ff;
+ letter-spacing:3px;
+}
+header p{color:#aaa}
+.layout{display:flex;min-height:100vh}
+nav{
+ width:220px;
+ background:#101525;
+ padding:18px;
+}
+nav button{
+ display:block;
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ background:#192238;
+ border:1px solid #263653;
+ color:white;
+ border-radius:8px;
+ cursor:pointer;
+ text-align:left;
+}
+nav button:hover{border-color:#00d9ff}
+main{flex:1;padding:25px}
+.page{display:none}
+.page.active{display:block}
+.card{
+ background:#111a2d;
+ border:1px solid #253653;
+ border-radius:13px;
+ padding:20px;
+ margin-bottom:17px;
+}
+h2{color:#00d9ff}
+h3{margin-top:0}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
+}
+button.action{
+ background:#00bde8;
+ color:#00111a;
+ border:0;
+ border-radius:8px;
+ padding:12px 17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button.action:hover{background:#65e7ff}
+select{
+ width:100%;
+ padding:12px;
+ background:#202c43;
+ color:white;
+ border:1px solid #3b4e70;
+ border-radius:7px;
+ margin:10px 0;
+}
+.status{color:#00e7a0;font-weight:bold}
+.big{font-size:28px;color:#00d9ff}
+small{color:#aaa}
+@media(max-width:700px){
+ .layout{display:block}
+ nav{
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px;
+ }
+ nav button{margin:2px 0}
+ main{padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>LIVES ON!</h1>
+<p>PLAY SMART. STREAM BETTER.</p>
+</header>
+
+<div class="layout">
+
+<nav>
+<button onclick="openPage('home')">🏠 Dashboard</button>
+<button onclick="openPage('game')">🎮 Game Boost</button>
+<button onclick="openPage('live')">📡 Live Boost</button>
+<button onclick="openPage('pc')">💻 PC Detector</button>
+<button onclick="openPage('low')">⚡ Low PC Mode</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+<h2>Dashboard</h2>
+
+<div class="grid">
+<div class="card">
+<h3>Game Boost</h3>
+<p>Prepara o computador para jogar.</p>
+<button class="action" onclick="openPage('game')">ABRIR</button>
+</div>
+
+<div class="card">
+<h3>Live Boost</h3>
+<p>Prepara o computador para transmitir.</p>
+<button class="action" onclick="openPage('live')">ABRIR</button>
+</div>
+
+<div class="card">
+<h3>PC Detector</h3>
+<p>Escolhe a memória RAM do teu computador.</p>
+<button class="action" onclick="openPage('pc')">ABRIR</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Estado do LIVES ON!</h3>
+<p class="status">● PAINEL ONLINE</p>
+<p>Bem-vindo ao teu centro de desempenho.</p>
+</div>
+</section>
+
+<section id="game" class="page">
+<h2>GAME BOOST</h2>
+
+<div class="card">
+<h3>Preparação para jogar</h3>
+<p>Segue estas recomendações antes de abrir o jogo:</p>
+
+<label><input type="checkbox"> Fechar programas desnecessários.</label><br><br>
+<label><input type="checkbox"> Verificar espaço disponível.</label><br><br>
+<label><input type="checkbox"> Ligar o modo de jogo do Windows.</label><br><br>
+<label><input type="checkbox"> Verificar se o computador está atualizado.</label><br><br>
+
+<button class="action" onclick="alert('Preparação concluída! Verifica os itens antes de abrir o jogo.')">
+PREPARAR JOGO
+</button>
+</div>
+</section>
+
+<section id="live" class="page">
+<h2>LIVE BOOST</h2>
+
+<div class="card">
+<h3>Preparação da transmissão</h3>
+
+<label><input type="checkbox"> Abrir OBS Studio.</label><br><br>
+<label><input type="checkbox"> Verificar microfone.</label><br><br>
+<label><input type="checkbox"> Verificar internet.</label><br><br>
+<label><input type="checkbox"> Escolher resolução adequada ao PC.</label><br><br>
+<label><input type="checkbox"> Fazer um teste antes da live.</label><br><br>
+
+<button class="action" onclick="alert('Checklist da live preparado!')">
+PREPARAR LIVE
+</button>
+</div>
+</section>
+
+<section id="pc" class="page">
+<h2>PC DETECTOR</h2>
+
+<div class="card">
+<h3>Qual é a memória RAM do teu PC?</h3>
+
+<select id="ram">
+<option value="4">4 GB RAM</option>
+<option value="8">8 GB RAM</option>
+<option value="16">16 GB RAM</option>
+<option value="32">32 GB RAM</option>
+</select>
+
+<h3>Qual é o teu processador?</h3>
+
+<select id="cpu">
+<option>Intel Core i3</option>
+<option>Intel Core i5</option>
+<option>Intel Core i7</option>
+<option>AMD Ryzen 3</option>
+<option>AMD Ryzen 5</option>
+<option>AMD Ryzen 7</option>
+</select>
+
+<button class="action" onclick="detectPC()">ANALISAR MEU PC</button>
+
+<div id="result"></div>
+</div>
+</section>
+
+<section id="low" class="page">
+<h2>LOW PC MODE</h2>
+
+<div class="card">
+<h3>Modo para computadores fracos</h3>
+<p>Recomendações para reduzir a carga durante o jogo e a transmissão:</p>
+
+<ul>
+<li>Evitar abrir muitos programas ao mesmo tempo.</li>
+<li>Usar configurações gráficas mais leves.</li>
+<li>Reduzir a resolução da transmissão.</li>
+<li>Evitar filtros desnecessários no OBS.</li>
+<li>Verificar a utilização da memória RAM.</li>
+</ul>
+
+<button class="action" onclick="alert('Recomendações Low PC apresentadas!')">
+ATIVAR MODO DEMONSTRAÇÃO
+</button>
+</div>
+</section>
+
+</main>
+</div>
+
+<script>
+function openPage(id){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+}
+
+function detectPC(){
+ const ram=document.getElementById('ram').value;
+ const cpu=document.getElementById('cpu').value;
+
+ let recommendation='';
+
+ if(ram==='4'){
+  recommendation='Usa configurações leves e evita transmitir e jogar com muitos programas abertos.';
+ }else if(ram==='8'){
+  recommendation='Usa configurações equilibradas e evita filtros pesados na transmissão.';
+ }else if(ram==='16'){
+  recommendation='Podes testar configurações intermédias, dependendo do processador e da placa gráfica.';
+ }else{
+  recommendation='Tens mais margem de memória, mas o desempenho também depende da CPU e GPU.';
+ }
+
+ document.getElementById('result').innerHTML=`
+ <div class="card">
+ <h3>Resultado da análise</h3>
+ <p>RAM selecionada: <span class="big">${ram} GB</span></p>
+ <p>Processador: ${cpu}</p>
+ <p>${recommendation}</p>
+ <small>Resultado baseado nas opções selecionadas, não numa leitura automática do hardware.</small>
+ </div>`;
+}
+</script>
+
+</body>
+</html>
