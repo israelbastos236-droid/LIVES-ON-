@@ -272,3 +272,181 @@ function detectPC(){
 
 </body>
 </html>
+<style>
+.live-hack {
+    background: #101522;
+    border: 1px solid #00d9ff;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px 0;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.live-hack h2 {
+    color: #00d9ff;
+    letter-spacing: 2px;
+}
+
+.live-switch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.live-toggle {
+    width: 62px;
+    height: 34px;
+    border-radius: 30px;
+    background: #333;
+    border: 2px solid white;
+    cursor: pointer;
+    position: relative;
+}
+
+.live-toggle::after {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: .3s;
+}
+
+.live-toggle.active {
+    background: #00d9ff;
+}
+
+.live-toggle.active::after {
+    left: 31px;
+    background: #080b14;
+}
+
+.live-status {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.live-options {
+    display: none;
+    margin-top: 18px;
+    padding: 14px;
+    background: #080b14;
+    border-radius: 12px;
+}
+
+.live-options.show {
+    display: block;
+}
+
+.live-options label {
+    display: block;
+    margin: 12px 0;
+}
+
+.live-options input {
+    margin-right: 8px;
+}
+</style>
+
+<div class="live-hack">
+
+    <h2>⚡ SABOR HACK LIVE</h2>
+
+    <p>GAME + LIVE MODE</p>
+
+    <div class="live-switch">
+        <strong>ATIVAR</strong>
+
+        <button
+            class="live-toggle"
+            id="liveHackButton"
+            onclick="toggleLiveHack()"
+            aria-label="Ativar ou desativar modo live"
+            aria-pressed="false">
+        </button>
+    </div>
+
+    <div class="live-status" id="liveHackStatus">
+        DESATIVADO
+    </div>
+
+    <div class="live-options" id="liveOptions">
+
+        <h3>CONFIGURAÇÕES LIVE</h3>
+
+        <label>
+            <input type="checkbox" id="gameMode">
+            GAME MODE
+        </label>
+
+        <label>
+            <input type="checkbox" id="streamMode">
+            STREAM MODE
+        </label>
+
+        <label>
+            <input type="checkbox" id="lowMode">
+            LOW PC MODE
+        </label>
+
+        <label>
+            <input type="checkbox" id="obsMode">
+            OBS PREPARATION
+        </label>
+
+        <p id="liveMessage">
+            Configurações prontas para verificar.
+        </p>
+
+        <button onclick="checkLive()">
+            VERIFICAR CONFIGURAÇÃO
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+function toggleLiveHack() {
+    const button = document.getElementById("liveHackButton");
+    const status = document.getElementById("liveHackStatus");
+    const options = document.getElementById("liveOptions");
+
+    const active = button.classList.toggle("active");
+
+    button.setAttribute("aria-pressed", active);
+
+    status.textContent = active ? "ATIVADO" : "DESATIVADO";
+
+    options.classList.toggle("show", active);
+
+    localStorage.setItem("liveHack", active);
+}
+
+function checkLive() {
+    const game = document.getElementById("gameMode").checked;
+    const stream = document.getElementById("streamMode").checked;
+    const low = document.getElementById("lowMode").checked;
+    const obs = document.getElementById("obsMode").checked;
+
+    let message = "VERIFICAÇÃO CONCLUÍDA:\n";
+
+    message += game ? "✓ Game Mode\n" : "○ Game Mode\n";
+    message += stream ? "✓ Stream Mode\n" : "○ Stream Mode\n";
+    message += low ? "✓ Low PC Mode\n" : "○ Low PC Mode\n";
+    message += obs ? "✓ OBS Preparation\n" : "○ OBS Preparation\n";
+
+    document.getElementById("liveMessage").textContent = message;
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    if (localStorage.getItem("liveHack") === "true") {
+        toggleLiveHack();
+    }
+});
+</script>
